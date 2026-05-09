@@ -78,10 +78,10 @@ borehole = Borehole{Float64}(
 # Create grids
 gridx = create_adaptive_grid_1d(xmin=-100.0, xmax=100.0, dx_fine=0.0025,
     growth_factor=1.3, dx_max=10.0, boreholes=(borehole,),
-    backend=CPU(), Float_used=Float64, direction=:x)
+    backend=CPU(), FloatT=Float64, direction=:x)
 gridy = create_adaptive_grid_1d(xmin=-100.0, xmax=100.0, dx_fine=0.0025,
     growth_factor=1.3, dx_max=10.0, boreholes=(borehole,),
-    backend=CPU(), Float_used=Float64, direction=:y)
+    backend=CPU(), FloatT=Float64, direction=:y)
 gridz = create_uniform_gridz_with_borehole_depths(zmin=0.0, zmax=2200.0,
     dz=100.0, boreholes=(borehole,), backend=CPU())
 

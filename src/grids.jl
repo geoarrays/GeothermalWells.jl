@@ -27,7 +27,7 @@ Create vertical grid including all borehole depths.
 Ensures each borehole depth `h` is a grid point for accurate advection interpolation.
 """
 function create_uniform_gridz_with_borehole_depths(; zmin, zmax, dz, boreholes, backend)
-    Float_used = eltype(boreholes[1].h)
+    FloatT = eltype(boreholes[1].h)
     # Create uniform grid
     gridz = collect(zmin:dz:zmax)
     
@@ -42,14 +42,14 @@ function create_uniform_gridz_with_borehole_depths(; zmin, zmax, dz, boreholes, 
     unique!(sort!(gridz))
 
     # move to backend
-    gridz = adapt(backend, Float_used.(gridz))
+    gridz = adapt(backend, FloatT.(gridz))
     
     return gridz
 end
 
 
 """
-    create_adaptive_grid_1d(; xmin, xmax, dx_fine, growth_factor, dx_max, boreholes, backend, Float_used, direction)
+    create_adaptive_grid_1d(; xmin, xmax, dx_fine, growth_factor, dx_max, boreholes, backend, FloatT, direction)
 
 Generate a non-uniform 1D grid with refined spacing around one or multiple boreholes.
 
@@ -64,7 +64,7 @@ for both single borehole and multi-borehole configurations.
 - `dx_max`: Maximum grid spacing [m]
 - `boreholes`: Single borehole or collection of borehole objects with positions and radii
 - `backend`: Computation backend (CPU/GPU) for array adaptation
-- `Float_used`: Floating point type for grid values
+- `FloatT`: Floating point type for grid values
 - `direction`: Grid direction, either `:x` or `:y`
 
 # Grid generation strategy
@@ -77,7 +77,7 @@ For single or multiple boreholes:
 # Returns
 Backend-adapted 1D grid array of the specified floating point type.
 """
-function create_adaptive_grid_1d(; xmin, xmax, dx_fine, growth_factor, dx_max, boreholes, backend, Float_used, direction)
+function create_adaptive_grid_1d(; xmin, xmax, dx_fine, growth_factor, dx_max, boreholes, backend, FloatT, direction)
 
     if direction == :x
         perm = sortperm([bh.xc for bh in boreholes])
@@ -141,7 +141,7 @@ function create_adaptive_grid_1d(; xmin, xmax, dx_fine, growth_factor, dx_max, b
 
     grid = unique(sort(vcat(intervalls...)))
 
-    grid = adapt(backend, Float_used.(grid))
+    grid = adapt(backend, FloatT.(grid))
 
     return grid
 end

@@ -121,7 +121,7 @@ end
     gridx = create_adaptive_grid_1d(
         xmin=-100, xmax=100,
         dx_fine=0.0025, growth_factor=1.3, dx_max=10.0,
-        boreholes=(bh,), backend=CPU(), Float_used=Float64, direction=:x
+        boreholes=(bh,), backend=CPU(), FloatT=Float64, direction=:x
     )
 
     @test gridx[1] == -100
@@ -141,7 +141,7 @@ end
     gridx = create_adaptive_grid_1d(
         xmin=-100, xmax=100,
         dx_fine=0.0025, growth_factor=1.3, dx_max=10.0,
-        boreholes=boreholes, backend=CPU(), Float_used=Float64, direction=:x
+        boreholes=boreholes, backend=CPU(), FloatT=Float64, direction=:x
     )
 
     @test gridx[1] == -100.0
@@ -166,7 +166,7 @@ end
     gridy = create_adaptive_grid_1d(
         xmin=-100, xmax=100,
         dx_fine=0.0025, growth_factor=1.3, dx_max=10.0,
-        boreholes=(bh3, bh4), backend=CPU(), Float_used=Float64, direction=:y
+        boreholes=(bh3, bh4), backend=CPU(), FloatT=Float64, direction=:y
     )
 
     @test gridy[1] == -100.0

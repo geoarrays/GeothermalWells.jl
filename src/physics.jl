@@ -323,17 +323,17 @@ end
 
 
 """
-    initial_condition_thermal_gradient(backend, Float_used, gridx, gridy, gridz; T_surface, gradient)
+    initial_condition_thermal_gradient(backend, FloatT, gridx, gridy, gridz; T_surface, gradient)
 
 Create initial temperature field with linear thermal gradient.
 
 Returns 3D array with `T(z) = T_surface + gradient * z` where `T_surface` is surface
 temperature [°C] and `gradient` is thermal gradient [K/m or °C/m].
 """
-function initial_condition_thermal_gradient(backend, Float_used, gridx, gridy, gridz;
+function initial_condition_thermal_gradient(backend, FloatT, gridx, gridy, gridz;
                                            T_surface, gradient)
     Nx, Ny, Nz = length(gridx), length(gridy), length(gridz)
-    ϕ = zeros(backend, Float_used, Nz, Ny, Nx)
+    ϕ = zeros(backend, FloatT, Nz, Ny, Nx)
     
     kernel_thermal_gradient!(backend)(ϕ, gridz, T_surface, gradient,
                                      ndrange=(Nz, Ny, Nx))
@@ -352,12 +352,12 @@ end
 # @inline ϕ0(z::Float32) = 0.035f0 * z + 2.29f0
 # @inline ϕ0(z) = 0.035 * z + 2.29
 
-# function initial_condition_ϕ(backend, Float_used, gridx, gridy, gridz, boreholes,
+# function initial_condition_ϕ(backend, FloatT, gridx, gridy, gridz, boreholes,
 #     inlet_model::AbstractInletModel, T_outlet_initial)
 
 #     Nx, Ny, Nz = length(gridx), length(gridy), length(gridz)
 
-#     ϕ = zeros(backend, Float_used, Nz, Ny, Nx)
+#     ϕ = zeros(backend, FloatT, Nz, Ny, Nx)
 
 #     kernel_initial_condition_ϕ!(backend)(ϕ, gridx, gridy, gridz, boreholes,
 #         inlet_model, T_outlet_initial,

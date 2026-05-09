@@ -89,12 +89,9 @@ function create_cache(; backend, gridx, gridy, gridz, materials, boreholes, inle
     Val_in_z = Val(:z)
 
     gridz_cpu = adapt(CPU(), gridz)
-    gridx_cpu = adapt(CPU(), gridx)
-    gridy_cpu = adapt(CPU(), gridy)
-
     for bh in boreholes
         if !(bh.h in gridz_cpu)
-            throw(ArgumentError("Borehole depth h=$(bh.h) must be present in gridz. Use create_uniform_gridz_with_borehole_depths or include each borehole depth explicitly."))
+            throw(ArgumentError("Borehole depth h=$(bh.h) must be present in gridz. Use ``create_uniform_gridz_with_borehole_depths`` or include each borehole depth explicitly."))
         end
     end
 
@@ -102,8 +99,8 @@ function create_cache(; backend, gridx, gridy, gridz, materials, boreholes, inle
     gridy = adapt(backend, gridy)
     gridz = adapt(backend, gridz)
 
-    Thermal_Conductivity = KernelAbstractions.zeros(backend, eltype(gridx), Nz, Ny, Nx)
-    Volumetric_Heat_Capacity = KernelAbstractions.zeros(backend, eltype(gridx), Nz, Ny, Nx)
+    Thermal_Conductivity = zeros(backend, eltype(gridx), Nz, Ny, Nx)
+    Volumetric_Heat_Capacity = zeros(backend, eltype(gridx), Nz, Ny, Nx)
     precompute_materials_kernel!(backend)(Thermal_Conductivity, Volumetric_Heat_Capacity, gridx, gridy, gridz, boreholes, materials, ndrange=(Nz, Ny, Nx))
 
 

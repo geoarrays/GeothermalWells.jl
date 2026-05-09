@@ -374,31 +374,31 @@ end
     using KernelAbstractions: CPU
 
     backend = CPU()
-    Float_used = Float64
+    FloatT = Float64
 
     # --- Shared setup ---
-    materials = HomogenousMaterialProperties{Float_used}(
+    materials = HomogenousMaterialProperties{FloatT}(
         2.88, 2.17e6, 0.6, 4.18e6, 44.5, 3.73e6, 0.26, 1.96e6, 1.0, 1.0
     )
 
-    borehole = Borehole{Float_used}(
+    borehole = Borehole{FloatT}(
         0.0, 0.0, 350.0, 0.0381, 0.01, 0.0889, 0.01, 0.0989, 10.0, 100.0
     )
     boreholes = (borehole,)
 
     gridx = create_adaptive_grid_1d(xmin=-100.0, xmax=100.0, dx_fine=0.0025,
         growth_factor=1.3, dx_max=10.0, boreholes=boreholes,
-        backend=backend, Float_used=Float_used, direction=:x)
+        backend=backend, FloatT=FloatT, direction=:x)
     gridy = create_adaptive_grid_1d(xmin=-100.0, xmax=100.0, dx_fine=0.0025,
         growth_factor=1.3, dx_max=10.0, boreholes=boreholes,
-        backend=backend, Float_used=Float_used, direction=:y)
+        backend=backend, FloatT=FloatT, direction=:y)
     gridz = create_uniform_gridz_with_borehole_depths(zmin=0.0, zmax=370.0, dz=10.0,
         boreholes=boreholes, backend=backend)
 
-    T0_fresh = initial_condition_thermal_gradient(backend, Float_used, gridx, gridy, gridz;
+    T0_fresh = initial_condition_thermal_gradient(backend, FloatT, gridx, gridy, gridz;
         T_surface=2.29, gradient=0.35)
 
-    inlet_model = ConstantInlet{Float_used}(20.0)
+    inlet_model = ConstantInlet{FloatT}(20.0)
 
     cache = create_cache(backend=backend, gridx=gridx, gridy=gridy, gridz=gridz,
         materials=materials, boreholes=boreholes, inlet_model=inlet_model)

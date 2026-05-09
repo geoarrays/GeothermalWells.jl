@@ -116,15 +116,15 @@ end
 @kernel inbounds = true function thomas_I_minus_A!(U, @Const(RHS), @Const(Thermal_Conductivity), @Const(Volumetric_Heat_Capacity), @Const(gridx), @Const(gridy), @Const(gridz), dt, ::Val{N}, direction::Val{xy}) where {N,xy}
     k, ij = @index(Global, NTuple)
 
-    @uniform Float_used = eltype(RHS)
-    @uniform half = Float_used(0.5)
+    @uniform FloatT = eltype(RHS)
+    @uniform half = FloatT(0.5)
     @uniform one = 1
 
     # private memory
-    b = @private Float_used (N,) # Ax = b <- this b
-    lower = @private Float_used (N,) # subdiagonal of A / solution vector x later
-    diagonal = @private Float_used (N,) # main diagonal of A
-    upper = @private Float_used (N - 1,) # superdiagonal of A
+    b = @private FloatT (N,) # Ax = b <- this b
+    lower = @private FloatT (N,) # subdiagonal of A / solution vector x later
+    diagonal = @private FloatT (N,) # main diagonal of A
+    upper = @private FloatT (N - 1,) # superdiagonal of A
 
 
 
