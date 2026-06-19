@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **This is a stale fork.** The actively maintained version of GeothermalWells.jl lives at
+> **[cwittens/GeothermalWells.jl](https://github.com/cwittens/GeothermalWells.jl)**.
+> Please use that repository for the latest code, issues, and releases.
+
 # GeothermalWells.jl
 
 [![Docs-stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://cwittens.github.io/GeothermalWells.jl/stable/)
